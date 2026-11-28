@@ -43,7 +43,7 @@
 
 <footer class="foot">
   <img src="profile.webp" alt="">
-  <p>새 자료는 게시물과 함께 여기에 계속 추가돼요.<br>엄마의 삶도, 나의 삶도 놓지 않는 작은 도전, 같이 해요 ✨</p>
+  <p>새 무료 자료가 나올 때마다 여기에 하나씩 쌓여요.<br>엄마의 삶도, 나의 삶도 놓지 않는 작은 도전, 같이 해요 ✨</p>
   <a class="btn lime" href="https://www.instagram.com/so.jinhage/" target="_blank" rel="noopener">@so.jinhage 팔로우하기</a>
   <a class="btn ghost" href="#top">처음으로 올라가기</a>
   <small>© 소진하게. 개인 학습·생활용으로 자유롭게 쓰시고, 판매·강의 등 상업적 이용은 삼가 주세요.</small>
@@ -59,20 +59,25 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;",
 // 다큐라이즈는 ?src=archive 로 이 페이지에서 온 방문을 따로 센다
 const docLink = i => i.docurise ? i.docurise + (i.docurise.includes("?") ? "&" : "?") + "src=archive" : `docs/${i.slug}.html`;
 
-// 같은 자료(다큐라이즈 문서·자료 페이지)를 두 콘텐츠가 가리키면 조회수가 가장 높은 1개만 보여준다.
+// 무료 자료가 있는 게시물만 보여준다: 다큐라이즈 링크(docurise)가 비어 있으면 카드로 만들지 않는다.
+// 새 무료 자료를 만들면 data.json 의 docuriseByKeyword 에 링크를 넣어 그때부터 한 장씩 쌓인다.
+// (data.json 의 showOnlyDocurise: false 로 이 규칙을 끌 수 있다)
+const onlyDoc = () => data.showOnlyDocurise !== false;
+const shown = i => !i.hidden && (!onlyDoc() || !!i.docurise);
+// 같은 자료(다큐라이즈 문서)를 두 콘텐츠가 가리키면 조회수가 가장 높은 1개만 보여준다.
 // 조회수(views)는 매일 동기화가 채우고, 아직 없으면 좋아요(likes) → 최신 날짜 순으로 고른다.
 // hidden: true 는 손으로 숨긴 것이라 그대로 존중한다.
-const dupKey = i => i.docurise ? i.docurise.replace(/[?#].*$/, "").replace(/\/$/, "") : `docs/${i.slug}.html`;
+const dupKey = i => i.docurise.replace(/[?#].*$/, "").replace(/\/$/, "");
 const score = i => i.views != null ? i.views : (i.likes || 0);
 function visible(items) {
   const best = new Map();
   for (const i of items) {
-    if (i.hidden) continue;
+    if (!shown(i)) continue;
     const k = dupKey(i), b = best.get(k);
     if (!b || score(i) > score(b) || (score(i) === score(b) && i.date >= b.date)) best.set(k, i);
   }
   const keep = new Set(best.values());
-  return items.filter(i => !i.hidden && keep.has(i));
+  return items.filter(i => shown(i) && keep.has(i));
 }
 
 function card(i) {
@@ -109,12 +114,13 @@ function press(sel, el) {
 
 fetch("data.json").then(r => r.json()).then(d => {
   data = d;
-  d.items = visible(d.items);  // 같은 자료는 1개 카드만
+  d.items = visible(d.items);  // 자료 링크 있는 것만 · 같은 자료는 1개 카드만
   // 번호는 오래된 게시물부터 No.01 (같은 날이면 data.json 에서 아래 줄이 먼저)
   d.items.map((i, k) => [i, k]).sort((a, b) => a[0].date.localeCompare(b[0].date) || b[1] - a[1]).forEach(([i], n) => i.no = n + 1);
   $("#tagline").textContent = d.profile.tagline;
   $("#intro").textContent = d.profile.intro;
-  $("#tags").innerHTML = d.tagList.map(t => `<button class="chip tag" data-tag="${esc(t)}" aria-pressed="false">#${esc(t)}</button>`).join(" ");
+  // 보이는 카드에 실제로 있는 태그만 버튼으로 (눌러도 빈 화면인 태그는 빼기)
+  $("#tags").innerHTML = d.tagList.filter(t => d.items.some(i => i.tags.includes(t))).map(t => `<button class="chip tag" data-tag="${esc(t)}" aria-pressed="false">#${esc(t)}</button>`).join(" ");
   render();
 });
 

@@ -22,6 +22,8 @@
     "클로드": "https://docurise.io/sojinhage/d/claude-free",
     "사이트": "https://docurise.io/sojinhage/d/self-growth-sites"
   },
+  "showOnlyDocurise": true,
+  "_표시규칙": "다큐라이즈(docurise) 링크가 있는 게시물만 카드로 보인다. 새 무료 자료를 만들면 docuriseByKeyword 에 링크를 한 줄 넣어 그때부터 한 장씩 쌓인다. false 로 바꾸면 링크 없는 게시물까지 전부 보인다.",
   "items": [
     {"slug": "workingmom-reset-carousel", "type": "carousel", "date": "2026-11-28", "tags": ["시간관리", "AI활용"], "title": "엄마로서도 빵점인 날, 더 열심히 대신 내려놓은 것", "summary": "책은 10분만, 챙기는 일은 AI한테. 복붙 AI 프롬프트 4종이 담긴 리셋 가이드", "instagram": "https://www.instagram.com/p/DgSTXGAkrwr/", "docurise": "https://docurise.io/sojinhage/d/workingmom-reset", "likes": 11, "likesChecked": "2026-11-29", "autoHidden": true},
     {"slug": "pickle-ai-1hour", "type": "reel", "date": "2026-11-26", "tags": ["AI활용", "시간관리"], "title": "잔일을 AI 비서에게 넘겼더니 하루 1시간이 생겼어요", "summary": "알림장 브리핑·장보기·주말 나들이까지, 실제로 쓰는 AI 세팅법 10가지와 복붙 명령어", "instagram": "https://www.instagram.com/reel/DgNO3M3y7jR/", "docurise": "https://docurise.io/sojinhage/d/pickle-1hour"},
