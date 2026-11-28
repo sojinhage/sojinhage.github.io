@@ -21,9 +21,13 @@ a{color:inherit}
 /* 필터 */
 .bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:12px 0}
 .bar .wrap{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+/* 종류(전체·릴스·캐러셀) 버튼 묶음: 숨길 때는 통째로, 보일 때는 안쪽 버튼이 필터 줄에 바로 놓이게 */
+#types{display:contents}
+#types[hidden]{display:none}
 .chip{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:7px 14px;font:inherit;font-size:14px;cursor:pointer}
 .chip[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
 .chip.tag[aria-pressed=true]{background:var(--lime);color:var(--ink);border-color:var(--ink)}
+#tags{display:contents}
 .sep{width:1px;height:22px;background:var(--line);margin:0 4px}
 .sort{margin-left:auto;font:inherit;font-size:14px;padding:7px 10px;border-radius:8px;border:1px solid var(--line);background:#fff}
 @media(max-width:640px){.bar{position:static}}/* 폰에선 필터가 3줄이라 고정하면 화면을 가림 */
