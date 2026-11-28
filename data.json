@@ -1,5 +1,5 @@
 {
-  "_사용법": "매일 07:20 자동: 새 인스타 게시물을 맨 위에 넣고(auto: true = 제목·요약·태그 자동, 고치면 auto 를 지운다) 썸네일·자료 페이지를 만든다. 손으로 넣을 땐 한 줄 추가 후 python -X utf8 archive/tools/build.py. 댓글 키워드가 docuriseByKeyword 에 있으면 자료 보기가 그 다큐라이즈로, 없으면 docs/<slug>.html. 새 다큐라이즈 자료를 만들면 docuriseByKeyword 에 키워드 한 줄 추가.",
+  "_사용법": "매일 07:20 자동: 새 인스타 게시물을 맨 위에 넣고(auto: true = 제목·요약·태그 자동, 고치면 auto 를 지운다) 썸네일을 만든다. 화면에는 다큐라이즈 링크(docurise)가 있는 게시물만 나간다 — 댓글 키워드를 docuriseByKeyword 에 넣는 순간부터 그 게시물이 카드로 쌓인다(규칙을 끄려면 showOnlyDocurise 를 false). 손으로 넣을 땐 한 줄 추가 후 python -X utf8 archive/tools/build.py.",
   "profile": {
     "handle": "so.jinhage",
     "name": "소진하게",
