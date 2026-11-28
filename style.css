@@ -51,6 +51,20 @@ a{color:inherit}
 .btn.lime{background:var(--lime)}
 .empty{text-align:center;color:var(--sub);padding:40px 0}
 
+/* 모바일(≤640px): 아이폰에서도 카드 2열 — 1열로 크게 깔리던 것을 갓생맘 자료 사이트와 같은 밀도로 */
+@media(max-width:640px){
+  .wrap{padding:0 12px}
+  .grid{grid-template-columns:repeat(2,1fr);gap:10px}
+  .card{border-radius:12px}
+  .card .in{padding:10px;gap:5px}
+  .meta{font-size:11px;gap:4px}
+  .badge{font-size:10px;padding:2px 6px}
+  .card h2{font-size:14px;line-height:1.35}
+  .card p.sum{font-size:12px;line-height:1.45}
+  .btns{flex-direction:column;gap:6px;margin-top:6px}
+  .btn{font-size:13px;padding:8px 10px;border-radius:8px}
+}
+
 /* 하단 */
 .foot{background:var(--ink);color:#fff;text-align:center;padding:40px 18px}
 .foot img{width:56px;height:56px;border-radius:50%;border:3px solid var(--lime);object-fit:cover}
