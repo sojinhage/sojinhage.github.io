@@ -87,10 +87,11 @@ function visible(items) {
 function card(i) {
   const ko = i.type === "reel" ? "릴스" : "캐러셀";
   const ext = i.docurise ? ' target="_blank" rel="noopener"' : "";
+  // No.와 릴스/캐러셀은 썸네일 모서리로, 본문 메타는 태그 1개 · 날짜 한 줄로.
   return `<article class="card">
-    <a class="th" href="${esc(i.instagram)}" target="_blank" rel="noopener" aria-label="${ko} 인스타에서 보기"><img src="thumbs/${code(i.instagram)}.webp" alt="" loading="lazy"></a>
+    <a class="th" href="${esc(i.instagram)}" target="_blank" rel="noopener" aria-label="${ko} 인스타에서 보기"><img src="thumbs/${code(i.instagram)}.webp" alt="" loading="lazy"><span class="no">No.${String(i.no).padStart(2, "0")}</span><span class="badge ${i.type}">${ko}</span>${i.pick ? `<span class="pick">${esc(i.pick)}</span>` : ""}</a>
     <div class="in">
-      <p class="meta"><span class="no">No.${String(i.no).padStart(2, "0")}</span><span class="badge ${i.type}">${ko}</span>${esc(i.tags.join(" · "))} · ${i.date.slice(5).replace("-", ".")}</p>
+      <p class="meta">${esc(i.tags[0] || "")} · ${i.date.slice(5).replace("-", ".")}</p>
       <h2>${esc(i.title)}</h2>
       <p class="sum">${esc(i.summary)}</p>
       <div class="btns">
