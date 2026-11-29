@@ -98,6 +98,12 @@ const shown = i => !i.hidden && (!onlyDoc() || !!i.docurise);
 // hidden: true 는 손으로 숨긴 것이라 그대로 존중한다.
 const dupKey = i => i.docurise.replace(/[?#].*$/, "").replace(/\/$/, "");
 const score = i => i.views != null ? i.views : (i.likes || 0);
+// 조회수 뱃지: data.json 의 실제 views(월 1회 update_views.py 가 갱신)로 계산. 1만 뷰 이상만, 소수 첫째 자리 내림(부풀리지 않게).
+const viewsBadge = v => {
+  if (!(v >= 1e4)) return "";
+  const n = v >= 1e8 ? Math.floor(v / 1e7) / 10 + "억" : Math.floor(v / 1e3) / 10 + "만";
+  return "🔥 " + n.replace(/\.0(?=[만억])/, "") + " 뷰";
+};
 function visible(items) {
   const best = new Map();
   for (const i of items) {
@@ -114,7 +120,7 @@ function card(i) {
   const ext = i.docurise ? ' target="_blank" rel="noopener"' : "";
   // No.와 릴스/캐러셀은 썸네일 모서리로, 본문 메타는 태그 1개 · 날짜 한 줄로.
   return `<article class="card">
-    <a class="th" href="${esc(i.instagram)}" target="_blank" rel="noopener" aria-label="${ko} 인스타에서 보기"><img src="thumbs/${code(i.instagram)}.webp" alt="" loading="lazy"><span class="no">No.${String(i.no).padStart(2, "0")}</span><span class="badge ${i.type}">${ko}</span>${i.pick ? `<span class="pick">${esc(i.pick)}</span>` : ""}</a>
+    <a class="th" href="${esc(i.instagram)}" target="_blank" rel="noopener" aria-label="${ko} 인스타에서 보기"><img src="thumbs/${code(i.instagram)}.webp" alt="" loading="lazy"><span class="no">No.${String(i.no).padStart(2, "0")}</span><span class="badge ${i.type}">${ko}</span>${(i.pick || viewsBadge(i.views)) ? `<span class="pick">${esc(i.pick || viewsBadge(i.views))}</span>` : ""}</a>
     <div class="in">
       <p class="meta">${esc(i.tags[0] || "")} · ${i.date.slice(5).replace("-", ".")}</p>
       <h2>${esc(i.title)}</h2>
