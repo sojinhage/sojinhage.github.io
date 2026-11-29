@@ -125,6 +125,7 @@ function card(i) {
       <p class="meta">${esc(i.tags[0] || "")} · ${i.date.slice(5).replace("-", ".")}</p>
       <h2>${esc(i.title)}</h2>
       <p class="sum">${esc(i.summary)}</p>
+      ${(i.readMin || i.steps) ? `<p class="meta">${[i.readMin && `읽는 데 약 ${+i.readMin}분`, i.steps && `${+i.steps}단계`].filter(Boolean).join(" · ")}</p>` : ""}
       <div class="btns">
         <a class="btn lime" href="${esc(docLink(i))}"${ext}>자료 보기 →</a>
         <a class="btn" href="${esc(i.instagram)}" target="_blank" rel="noopener">${ko} 보기</a>
