@@ -1064,7 +1064,7 @@ function normalize(obj){
   }
   if(Array.isArray(obj.topics)) out.topics = obj.topics.filter(function(t){return t&&t.title;}).map(function(t){
     return {id:t.id||uid(),tag:t.tag||'',f:(t.f==='carousel'?'carousel':'reel'),title:String(t.title),
-      hook:t.hook||'',body:Array.isArray(t.body)?t.body.slice(0,3).map(String):[],why:t.why||'',added:t.added||0};
+      hook:t.hook||'',body:Array.isArray(t.body)?t.body.slice(0,3).map(String):[],why:t.why||'',added:(t.added===1||t.added===2)?t.added:0};
   });
   if(Array.isArray(obj.calendar)) out.calendar = obj.calendar.filter(function(e){return e&&e.title;}).map(function(e){
     return {id:e.id||uid(),day:DAYS.indexOf(e.day)>=0?e.day:'월',week:(e.week===2?2:1),title:String(e.title),
