@@ -60,6 +60,19 @@ a{color:inherit}
 .btn.lime{background:var(--lime)}
 .empty{text-align:center;color:var(--sub);padding:40px 0}
 
+/* SNS 채널 카드 (하단 푸터 바로 위) */
+.sns{padding-bottom:40px}
+.sns-card{max-width:520px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px 18px 18px;box-shadow:0 8px 24px rgba(17,17,17,.05)}
+.sns-t{margin:0 0 14px;text-align:center;font-size:14px;font-weight:700;color:var(--ink);letter-spacing:-.01em}
+.sns-main{display:block;margin:0 0 16px}
+.sns-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.sns-grid a{display:flex;flex-direction:column;align-items:center;gap:7px;padding:12px 2px 10px;border:1px solid var(--line);border-radius:14px;background:#fff;text-decoration:none;box-shadow:0 2px 10px rgba(17,17,17,.05);transition:transform .15s ease,box-shadow .15s ease}
+.sns-grid .ico,.sns-grid .ico svg{display:block;width:40px;height:40px}
+.sns-grid .lb{font-size:12px;font-weight:600;color:var(--ink);white-space:nowrap;letter-spacing:-.01em}
+@media(hover:hover){.sns-grid a:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(17,17,17,.1)}}
+.sns-grid a:active{transform:scale(.97)}
+
+
 /* 모바일(≤640px): 아이폰에서도 카드 2열 — 1열로 크게 깔리던 것을 갓생맘 자료 사이트와 같은 밀도로 */
 @media(max-width:640px){
   .wrap{padding:0 12px}
@@ -101,19 +114,6 @@ a{color:inherit}
   .sns-grid .ico,.sns-grid .ico svg{width:34px;height:34px}
   .sns-grid .lb{font-size:11px}
 }
-
-/* SNS 채널 카드 (하단 푸터 바로 위) */
-.sns{padding-bottom:40px}
-.sns-card{max-width:520px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px 18px 18px;box-shadow:0 8px 24px rgba(17,17,17,.05)}
-.sns-t{margin:0 0 14px;text-align:center;font-size:14px;font-weight:700;color:var(--ink);letter-spacing:-.01em}
-.sns-main{display:block;margin:0 0 16px}
-.sns-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-.sns-grid a{display:flex;flex-direction:column;align-items:center;gap:7px;padding:12px 2px 10px;border:1px solid var(--line);border-radius:14px;background:#fff;text-decoration:none;box-shadow:0 2px 10px rgba(17,17,17,.05);transition:transform .15s ease,box-shadow .15s ease}
-.sns-grid .ico,.sns-grid .ico svg{display:block;width:40px;height:40px}
-.sns-grid .lb{font-size:12px;font-weight:600;color:var(--ink);white-space:nowrap;letter-spacing:-.01em}
-@media(hover:hover){.sns-grid a:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(17,17,17,.1)}}
-.sns-grid a:active{transform:scale(.97)}
-@media(max-width:360px){.sns-grid{gap:6px}.sns-grid .ico,.sns-grid .ico svg{width:34px;height:34px}.sns-grid .lb{font-size:11px}}
 
 /* 하단 */
 .foot{background:var(--ink);color:#fff;text-align:center;padding:40px 18px}
