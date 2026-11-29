@@ -17,6 +17,7 @@
     </div>
     <h1>출퇴근 3시간 워킹맘이<br><em>직접 써먹은</em> 무료 자료집</h1>
     <p id="intro"></p>
+    <p class="dm-note" id="dmNote">📩 DM 못 받으셨나요? 댓글 자료, 여기 다 있어요 👇</p>
     <input class="search" id="q" type="search" placeholder="찾는 자료가 있나요? (예: 피클, 클로드, 무료 사이트)" aria-label="자료 검색">
   </div>
 </header>
@@ -149,6 +150,7 @@ fetch("data.json").then(r => r.json()).then(d => {
   d.items.map((i, k) => [i, k]).sort((a, b) => a[0].date.localeCompare(b[0].date) || b[1] - a[1]).forEach(([i], n) => i.no = n + 1);
   $("#tagline").textContent = d.profile.tagline;
   $("#intro").textContent = d.profile.intro;
+  if (d.profile.dmNote) $("#dmNote").textContent = d.profile.dmNote;
   // 릴스·캐러셀이 둘 다 있을 때만 종류 버튼을 보여준다.
   // 한 종류뿐이면 눌러도 0건인 버튼을 아예 만들지 않는다.
   $("#types").hidden = new Set(d.items.map(i => i.type)).size < 2;
