@@ -148,7 +148,8 @@ function press(sel, el) {
   document.querySelectorAll(sel).forEach(b => b.setAttribute("aria-pressed", b === el));
 }
 
-fetch("data.json").then(r => r.json()).then(d => {
+fetch("data.json", { cache: "no-cache" }).then(  // 매번 새 조회수·카드인지 서버에 확인(바뀐 게 없으면 캐시 그대로)
+r => r.json()).then(d => {
   data = d;
   d.items = visible(d.items);  // 자료 링크 있는 것만 · 같은 자료는 1개 카드만
   // 번호는 오래된 게시물부터 No.01 (같은 날이면 data.json 에서 아래 줄이 먼저)
