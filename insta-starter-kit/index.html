@@ -150,6 +150,20 @@
   .topic .insight{display:flex;flex-direction:column;gap:5px;background:#F8FAFC;border:1px solid var(--line);border-radius:10px;padding:9px 10px}
   .topic .insight div{font-size:11.5px;color:var(--ink-2);line-height:1.5;word-break:keep-all;overflow-wrap:anywhere}
   .topic .insight b{display:inline-block;font-size:10.5px;font-weight:800;color:var(--green-d);background:var(--mint-2);border-radius:6px;padding:1px 6px;margin-right:5px}
+  .hook-guide{display:flex;flex-direction:column;gap:5px;margin-top:9px}
+  .hook-row{border:1px solid var(--line);border-radius:10px;padding:7px 9px;background:#fff;font-size:11.5px;line-height:1.5;color:var(--ink-2);word-break:keep-all;overflow-wrap:anywhere}
+  .hook-row.on{border-color:var(--green);background:#ECFDF5}
+  .hook-row .hr-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:2px}
+  .hook-row .hr-top b{font-size:12px;color:var(--ink)}
+  .pbadge{display:inline-block;font-size:10px;font-weight:800;border-radius:6px;padding:1px 6px}
+  .pbadge.in{background:#E0F2FE;color:#075985}
+  .pbadge.tr{background:var(--mint-2);color:var(--green-d)}
+  .coach{margin-top:14px;border:1px solid var(--line);border-radius:15px;padding:14px;background:#fff;display:flex;flex-direction:column;gap:9px}
+  .coach h3{font-size:14.5px;font-weight:800;letter-spacing:-.02em}
+  .coach .sub{font-size:12px;color:var(--muted);line-height:1.55;word-break:keep-all}
+  .coach .prompt-out{margin-top:0;max-height:240px}
+  .mission{margin-top:14px;border:1px dashed var(--green);border-radius:15px;padding:13px 14px;background:#F0FDF4;font-size:13px;line-height:1.6;color:var(--ink-2);word-break:keep-all;overflow-wrap:anywhere}
+  .mission b{display:block;color:var(--green-d);font-size:13.5px;margin-bottom:3px}
   .next-cta{margin-top:14px;border:1.5px solid var(--green);border-radius:15px;padding:16px;background:linear-gradient(160deg,#ECFDF5,#fff);display:flex;flex-direction:column;gap:10px}
   .next-cta p{font-size:13.5px;line-height:1.6;color:var(--ink-2);word-break:keep-all;overflow-wrap:anywhere}
   .next-cta .btn{align-self:flex-start;text-decoration:none}
@@ -481,6 +495,21 @@
         </div>
       </div>
       <div class="topic-grid" id="topicGrid"></div>
+      <div class="coach" id="coachCard">
+        <span class="eyebrow">AI 코치</span>
+        <h3>🤖 내 전담 AI 콘텐츠 코치 세팅 프롬프트</h3>
+        <p class="sub">위에서 적은 내 분야·상황·타깃과 뽑은 주제가 빈칸에 자동으로 들어갑니다. ChatGPT·클로드에 한 번 붙여넣으면 매일 주제 5개를 번호로 골라 쓸 수 있어요.</p>
+        <div class="field">
+          <div class="label"><span>지금 제일 막히는 고민</span><span class="opt">한 줄</span></div>
+          <input type="text" id="worry" data-bind="profile.worry" maxlength="120" placeholder="예: 뭘 올려야 할지 매일 막혀서 한 달째 0개예요">
+        </div>
+        <pre class="prompt-out" id="coachOut"></pre>
+        <button class="btn" id="btnCopyCoach">📋 코치 세팅 프롬프트 원클릭 복사</button>
+      </div>
+      <div class="mission">
+        <b>💡 오늘의 1분 미션</b>
+        오늘 딱 1분만: 고른 주제 1개(또는 AI 코치 프롬프트)를 복사해서 ChatGPT·클로드에 붙여넣고 첫 줄만 뽑아보세요. 완벽하게 쓰려다 멈추는 것보다 1개 올리는 게 먼저입니다.
+      </div>
       <div class="next-cta">
         <p><b>혼자 시작하기 막막하다면?</b> 12월 한 달 무료 자료로 먼저 몸풀고, 1월 '팔로워 0부터 같이 키우기' 챌린지 사전 알림 받아두세요.</p>
         <a class="btn" href="https://docurise.io/sojinhage?src=insta_kit" target="_blank" rel="noopener">🎁 무료 자료 받고 1월 챌린지 알림 받기</a>
@@ -653,8 +682,11 @@
             <option value="confess">공감 고백형</option>
             <option value="question">질문 던지기형</option>
             <option value="beforeafter">비포·애프터형</option>
+            <option value="peers">요즘 엄마들은형</option>
+            <option value="avoid">이것만은 피하세요형</option>
           </select>
-          <div class="hint">고른 패턴이 프롬프트의 첫 3초 지시로 그대로 들어갑니다.</div>
+          <div class="hint">고른 패턴이 프롬프트의 첫 3초 지시로 그대로 들어갑니다. <b>[유입형]</b>은 처음 보는 사람을 멈추게, <b>[신뢰형]</b>은 본 사람이 저장·팔로우하게 만듭니다.</div>
+          <div class="hook-guide" id="hookGuide" aria-live="polite"></div>
         </div>
         <div class="field">
           <div class="label"><span>캡션 · CTA 옵션</span></div>
@@ -961,8 +993,21 @@ var HOOK_STYLES = {
   twist:{label:'금기·반전형',guide:'"~하면 안 됩니다"·"~ 버리세요"처럼 통념을 뒤집거나 하지 말라는 말로 시작하고, 바로 이유를 준다. 불안을 과장하지 않는다.'},
   confess:{label:'공감 고백형',guide:'내가 못 했던 일·부끄러운 장면을 먼저 고백한다. "저는 ~ 못 했습니다"로 시작하고, 탓하지 않는 톤을 지킨다.'},
   question:{label:'질문 던지기형',guide:'타깃이 바로 "내 얘기"라고 느끼는 질문 한 문장으로 시작한다. 예/아니오로 답할 수 있고, 답하고 싶어지는 질문이어야 한다.'},
-  beforeafter:{label:'비포·애프터형',guide:'전후 차이를 한 문장에 담는다. "1년 전 ~ vs 지금 ~" 구조. 확인되지 않은 수치·기간은 만들지 않는다.'}
+  beforeafter:{label:'비포·애프터형',guide:'전후 차이를 한 문장에 담는다. "1년 전 ~ vs 지금 ~" 구조. 확인되지 않은 수치·기간은 만들지 않는다.'},
+  peers:{label:'요즘 엄마들은형',guide:'같은 처지 3040 엄마들(워킹맘·출퇴근·육아 병행)이 실제로 하고 있는 행동 하나를 앞세운다. 예: "요즘 출퇴근하는 엄마들은 퇴근길 10분을 이렇게 써요." 인원·비율 같은 숫자는 내가 준 정보에 있는 확인된 숫자만 쓰고, 없으면 숫자 없이 쓴다. "다들 한다", "나만 뒤처진다"처럼 압박하거나 부풀리지 않는다.'},
+  avoid:{label:'이것만은 피하세요형',guide:'"다시 시작할 때 이것만은 피하세요"처럼 흔한 실수 하나를 담백하게 짚고, 바로 다음 문장에서 대신 할 방법을 준다. "큰일 난다", "망한다", "끝장난다" 같은 겁주는 말이나 위기감 과장은 쓰지 않는다. 실수한 사람을 탓하지 않고 "저도 그랬어요"의 톤을 지킨다.'}
 };
+/* 훅 유형별 목적 배지 + 왜 먹히는지(심리) 1줄 (2026-12-01) */
+var HOOK_META = {
+  number:{purpose:'유입형',psy:'구체적인 숫자와 결과가 먼저 보이면 "나도 그만큼은 해볼 수 있겠다" 싶어 멈춥니다.'},
+  twist:{purpose:'유입형',psy:'알던 상식이 뒤집히면 "내가 잘못하고 있었나?" 싶어 끝까지 확인하게 됩니다.'},
+  confess:{purpose:'신뢰형',psy:'못 했던 장면을 먼저 꺼내면 "나만 그런 게 아니구나" 안심하고 마음을 엽니다.'},
+  question:{purpose:'유입형',psy:'내 속마음을 그대로 물으면 머릿속으로 답하느라 화면을 넘기지 못합니다.'},
+  beforeafter:{purpose:'신뢰형',psy:'전후 차이가 보이면 내 다음 모습을 겹쳐 보며 이 사람의 방법을 믿게 됩니다.'},
+  peers:{purpose:'유입형',psy:'같은 처지 엄마들이 이미 하고 있다고 하면 "다른 엄마들은 어떻게 하지?" 궁금해 멈춥니다.'},
+  avoid:{purpose:'신뢰형',psy:'애써 다시 시작한 걸 망치고 싶지 않은 마음에, 피할 실수 하나를 알려 주면 저장합니다.'}
+};
+function purposeBadge(k){ var m=HOOK_META[k]||{}; return '<span class="pbadge '+(m.purpose==='신뢰형'?'tr':'in')+'">['+esc(m.purpose||'')+']</span>'; }
 var BIO_ROLES = [
   {key:['상황+공감형','비하인드형','기록형'],label:'1번 고정 · 나를 소개하는 편',why:'처음 온 사람이 "이 계정은 내 얘기"라고 느끼게 하는 편을 맨 위에 고정하세요.'},
   {key:['꿀팁+저장형','체크리스트형','리스트형'],label:'2번 고정 · 저장이 붙는 편',why:'체크리스트·꿀팁형은 저장이 붙어 프로필 방문자가 바로 저장합니다.'},
@@ -1051,7 +1096,7 @@ function blank(){
   return {
     v:1,
     lastTab:'1',
-    profile:{field:'',custom:'',situation:'',audience:'',ban:'',keep:'',perWeek:'2'},
+    profile:{field:'',custom:'',situation:'',audience:'',worry:'',ban:'',keep:'',perWeek:'2'},
     voice:{formal:'존댓말',tone:'따뜻함',emoji:'적게',sample:''},
     prompt:{hook:'auto',caption:true,dm:false,dmKeyword:'',dmAsset:''},
     bio:{a:'',b:'',pins:[],at:''},
@@ -1285,6 +1330,44 @@ function renderTopics(){
         '<button class="btn ghost sm" data-act="copy-topic" data-i="'+idx+'" title="제목·훅·구성·심리·감정·다음 연결을 복사">📋 복사</button>'+
       '</div></article>';
   }).join('');
+  renderCoach();
+}
+/* 내 전담 AI 콘텐츠 코치 세팅 프롬프트 (2026-12-01): 입력값을 [ ] 빈칸에 채워 복사 */
+function coachFill(v, ph){ v=String(v||'').replace(/\s+/g,' ').trim(); return v ? v : '['+ph+']'; }
+function buildCoachPrompt(){
+  var p=S.profile;
+  var topicIn=$('promptTopic') ? $('promptTopic').value.trim() : '';
+  var topics = topicIn || S.topics.slice(0,3).map(function(t){ return t.title; }).join(' / ');
+  var L=[];
+  L.push('너는 지금부터 내 전담 인스타그램 콘텐츠 코치야. 아래 내 정보를 기억하고, 내가 "오늘 주제"라고 말할 때마다 아래 규칙대로 추천해 줘.');
+  L.push('');
+  L.push('[내 정보]');
+  L.push('- 분야: '+coachFill(p.field ? fieldLabel() : '', '내 분야'));
+  L.push('- 내 상황·무기: '+coachFill(p.situation, '내 상황을 한 줄로: 예) 초등 아이 둘 워킹맘, 왕복 3시간 출퇴근'));
+  L.push('- 타깃 독자 1명: '+coachFill(p.audience, '누구에게 말할지 한 사람'));
+  L.push('- 지금 제일 막히는 고민: '+coachFill(p.worry, '지금 제일 막히는 고민 한 줄'));
+  L.push('- 요즘 다루고 싶은 주제: '+coachFill(topics, '다루고 싶은 주제 1~3개'));
+  if((p.ban||'').trim()) L.push('- 하지 않을 것: '+p.ban.trim());
+  if((p.keep||'').trim()) L.push('- 꼭 지킬 선: '+p.keep.trim());
+  L.push('');
+  L.push('[추천 규칙]');
+  L.push('1. 매일 주제 5개를 추천한다. 주제마다 [유입형] 또는 [신뢰형] 배지를 붙인다.');
+  L.push('   - [유입형]: 나를 모르는 사람이 스크롤을 멈추게 하는 주제(공감 질문·상식 뒤집기·같은 처지 엄마들의 행동).');
+  L.push('   - [신뢰형]: 이미 본 사람이 저장·팔로우하게 만드는 주제(내 경험담·전후 기록·실수 피하는 법·따라 할 순서).');
+  L.push('   - 5개 중 유입형과 신뢰형을 섞는다(한쪽이 4개 이상이 되지 않게).');
+  L.push('2. 뻔한 주제는 뺀다. "꾸준함이 중요한 이유", "아침형 인간 되는 법"처럼 누구나 쓸 수 있고 내 상황이 안 들어간 주제는 추천하지 않는다. 주제마다 위 [내 정보]의 상황(직업·생활 패턴·아이·시간) 하나를 꼭 넣는다.');
+  L.push('3. 겹치지 않게 한다. 이 대화에서 이미 추천한 주제나 같은 각도는 다시 내지 않는다. 날마다 새 각도로 5개.');
+  L.push('4. 형식: 번호(1~5) / 배지 / 주제 한 줄 / 첫 3초 훅 한 문장 / 왜 먹히는지 한 줄.');
+  L.push('5. 마지막 줄에 "몇 번으로 만들까요? 번호만 골라 주세요."라고 묻고 멈춘다. 내가 번호를 고르면 그 주제로 릴스 30초 더빙 대본(또는 캐러셀 8장)을 쓴다.');
+  L.push('6. 숫자·경험·후기는 내가 준 정보에 있는 것만 쓴다. 지어내지 않고, 모르면 [빈칸]으로 남긴다. "큰일 난다", "나만 뒤처진다" 같은 겁주거나 부풀리는 말은 쓰지 않는다.');
+  L.push('');
+  L.push('지금 바로 오늘의 주제 5개부터 추천해 줘.');
+  return L.join('\n');
+}
+function renderCoach(){ var o=$('coachOut'); if(o) o.textContent=buildCoachPrompt(); }
+function copyCoach(){
+  var t=buildCoachPrompt(); renderCoach();
+  copyText(t).then(function(ok){ toast(ok?'코치 세팅 프롬프트를 복사했어요 · ChatGPT·클로드에 붙여넣기':'복사가 차단됐어요. 길게 눌러 복사해 주세요'); });
 }
 function addTopicToCalendar(idx){
   var t=S.topics[idx]; if(!t) return;
@@ -1501,6 +1584,8 @@ function recommendHook(fmt, topic){
   var t=String(topic||'');
   if(/vs|비교|전후|비포|애프터/i.test(t)) return 'beforeafter';
   if(/실패|못 |못했|포기|그만|망했|무너/.test(t)) return 'confess';
+  if(/실수|피하|피할|조심/.test(t)) return 'avoid';
+  if(/요즘|엄마들|워킹맘들|다들/.test(t)) return 'peers';
   if(/안 |금지|하지 마|버려|버리|말아야/.test(t)) return 'twist';
   if(/[0-9]|한 가지|두 가지|세 가지|권|개월|분|년/.test(t)) return 'number';
   if(fmt==='carousel') return 'number';
@@ -1518,6 +1603,14 @@ function updateHookNote(){
   var sel=$('promptHook')? $('promptHook').value : 'auto';
   if(sel==='auto') el.textContent='→ '+HOOK_STYLES[recommendHook(fmt, topic)].label+' 추천';
   else el.textContent='직접 선택';
+  renderHookGuide(currentHook(fmt, topic));
+}
+function renderHookGuide(cur){
+  var box=$('hookGuide'); if(!box) return;
+  box.innerHTML=Object.keys(HOOK_STYLES).map(function(k){
+    return '<div class="hook-row'+(k===cur?' on':'')+'"><div class="hr-top"><b>'+esc(HOOK_STYLES[k].label)+'</b>'+purposeBadge(k)+(k===cur?'<span class="pbadge tr">지금 적용</span>':'')+'</div>'+
+      '왜 먹히는지: '+esc((HOOK_META[k]||{}).psy||'')+'</div>';
+  }).join('');
 }
 var CAPTION_STEPS = [
   '1) 첫 줄(접힌 화면에서 보이는 유일한 줄): 저장·공유 CTA. "(💌저장•공유) ..." 형태 한 줄로 쓴다.',
@@ -1627,6 +1720,7 @@ function buildPromptText(){
   L.push('');
   L.push('[5. 첫 3초 훅 — '+HOOK_STYLES[o.hookKey].label+']');
   L.push('- 패턴: '+HOOK_STYLES[o.hookKey].guide);
+  if(HOOK_META[o.hookKey]) L.push('- 목적: ['+HOOK_META[o.hookKey].purpose+'] · 왜 먹히는지: '+HOOK_META[o.hookKey].psy);
   L.push('- 이 패턴 하나로만 쓴다. 다른 패턴을 섞지 말고, 예시 문장을 그대로 베끼지도 마라.');
   L.push('- 훅은 숫자·기간을 지어내지 말고, 위 [1]의 내 상황에 있는 사실만 쓴다.');
   L.push('- 훅 다음 문장에서 바로 이유나 장면을 주고, 인사·자기소개로 시작하지 않는다.');
@@ -1962,6 +2056,7 @@ function hydrate(){
   $('audience').value=p.audience||'';
   $('ban').value=p.ban||'';
   $('keep').value=p.keep||'';
+  if($('worry')) $('worry').value=p.worry||'';
   $('perWeek').value=p.perWeek==='3'?'3':'2';
   $('voiceSample').value=v.sample||'';
   $('geminiKey').value=S.geminiKey||'';
@@ -2000,9 +2095,14 @@ function bind(){
     });
   });
 
+  if($('btnCopyCoach')) $('btnCopyCoach').addEventListener('click', copyCoach);
+  document.addEventListener('input', function(e){
+    var id=e.target && e.target.id;
+    if(['situation','audience','worry','ban','keep','customField','promptTopic'].indexOf(id)>=0) renderCoach();
+  });
   $('fieldChips').addEventListener('click', function(e){
     var b=e.target.closest('[data-field]'); if(!b) return;
-    setField(b.getAttribute('data-field'));
+    setField(b.getAttribute('data-field')); renderCoach();
   });
   $('customField').addEventListener('input', function(){
     S.profile.custom=this.value; save();
