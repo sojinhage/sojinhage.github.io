@@ -7,6 +7,8 @@ a{color:inherit}
 :focus-visible{outline:3px solid var(--lime);outline-offset:2px}
 
 /* 상단 */
+.alert-bar{display:block;background:var(--lime);color:var(--ink);text-align:center;font-weight:700;font-size:14px;padding:11px 14px;text-decoration:none;line-height:1.4}
+.alert-bar:hover{text-decoration:underline}
 .hero{background:var(--ink);color:#fff;padding:40px 0 28px}
 .prof{display:flex;gap:16px;align-items:center}
 .prof img{width:68px;height:68px;border-radius:50%;object-fit:cover;border:3px solid var(--lime);background:#333}
