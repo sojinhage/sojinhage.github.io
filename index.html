@@ -135,6 +135,7 @@ function card(i) {
       <div class="btns">
         <a class="btn lime" href="${esc(docLink(i))}"${ext}>자료 보기 →</a>
         <a class="btn" href="${esc(i.instagram)}" target="_blank" rel="noopener">${ko} 보기</a>
+        ${i.relatedReel && /^https:\/\/www\.instagram\.com\/reel\/[\w-]+\/$/.test(i.relatedReel) ? `<a class="btn" href="${esc(i.relatedReel)}" target="_blank" rel="noopener">새 릴스 보기</a>` : ""}
       </div>
     </div></article>`;
 }
