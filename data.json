@@ -31,7 +31,7 @@
   "_표시규칙": "다큐라이즈(docurise) 링크가 있는 게시물만 카드로 보인다. 새 무료 자료를 만들면 docuriseByKeyword 에 링크를 한 줄 넣어 그때부터 한 장씩 쌓인다. false 로 바꾸면 링크 없는 게시물까지 전부 보인다.",
   "viewsUpdated": "2026-11-29",
   "items": [
-    {"slug": "free-ai-study-15", "type": "reel", "date": "2026-12-09", "tags": ["AI활용", "무료정보"], "title": "결제 전에 들어볼 무료 AI 공부 사이트 15곳", "summary": "엄마 첫 입문용·정부 무료·해외 무료로 나눠 정리했어요", "tileText": "무료 AI 공부 사이트 15곳", "docurise": "https://docurise.io/sojinhage/d/free-ai-study-15", "pin": 1},
+    {"slug": "free-ai-study-15", "type": "reel", "date": "2026-12-09", "tags": ["AI활용", "무료정보"], "title": "결제 전에 들어볼 무료 AI 공부 사이트 15곳", "summary": "엄마 첫 입문용·정부 무료·해외 무료로 나눠 정리했어요", "tileText": "무료 AI 공부 사이트 15곳", "docurise": "https://docurise.io/sojinhage/d/free-ai-study-15", "pin": 1, "hidden": true},
     {"slug": "2026-12-07-Dgpbw6lS74B", "type": "reel", "date": "2026-12-07", "tags": ["AI활용", "커리어"], "title": "저는 솔직히 인스타로 인생 방향이 바뀐 사람이에요.", "summary": "그런데 주변 육아맘들을 보면", "instagram": "https://www.instagram.com/reel/Dgpbw6lS74B/", "auto": true},
     {"slug": "2026-12-06-Dgm278Jykri", "type": "reel", "date": "2026-12-06", "tags": ["커리어"], "title": "💌 2027년, 뭐라도 해보고 싶은 분들!", "summary": "3년 동안 3.2만에서 멈춰 있던 제 계정이", "instagram": "https://www.instagram.com/reel/Dgm278Jykri/", "auto": true},
     {"slug": "2026-12-05-DgkVcmqSGqw", "type": "reel", "date": "2026-12-05", "tags": ["AI활용", "커리어"], "title": "혹시 뭐라도 배워보고 싶은데", "summary": "강의비부터 부담돼서 멈춘 적 있으신가요? 👀", "instagram": "https://www.instagram.com/reel/DgkVcmqSGqw/", "auto": true, "docurise": "https://docurise.io/sojinhage/d/self-growth-15", "views": 180614, "autoHidden": true},
