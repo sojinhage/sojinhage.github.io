@@ -31,6 +31,7 @@
   "_표시규칙": "다큐라이즈(docurise) 링크가 있는 게시물만 카드로 보인다. 새 무료 자료를 만들면 docuriseByKeyword 에 링크를 한 줄 넣어 그때부터 한 장씩 쌓인다. false 로 바꾸면 링크 없는 게시물까지 전부 보인다.",
   "viewsUpdated": "2026-11-29",
   "items": [
+    {"slug": "free-ai-study-15", "type": "reel", "date": "2026-12-09", "tags": ["AI활용", "무료정보"], "title": "결제 전에 들어볼 무료 AI 공부 사이트 15곳", "summary": "엄마 첫 입문용·정부 무료·해외 무료로 나눠 정리했어요", "tileText": "무료 AI 공부 사이트 15곳", "docurise": "https://docurise.io/sojinhage/d/free-ai-study-15", "pin": 1},
     {"slug": "2026-12-07-Dgpbw6lS74B", "type": "reel", "date": "2026-12-07", "tags": ["AI활용", "커리어"], "title": "저는 솔직히 인스타로 인생 방향이 바뀐 사람이에요.", "summary": "그런데 주변 육아맘들을 보면", "instagram": "https://www.instagram.com/reel/Dgpbw6lS74B/", "auto": true},
     {"slug": "2026-12-06-Dgm278Jykri", "type": "reel", "date": "2026-12-06", "tags": ["커리어"], "title": "💌 2027년, 뭐라도 해보고 싶은 분들!", "summary": "3년 동안 3.2만에서 멈춰 있던 제 계정이", "instagram": "https://www.instagram.com/reel/Dgm278Jykri/", "auto": true},
     {"slug": "2026-12-05-DgkVcmqSGqw", "type": "reel", "date": "2026-12-05", "tags": ["AI활용", "커리어"], "title": "혹시 뭐라도 배워보고 싶은데", "summary": "강의비부터 부담돼서 멈춘 적 있으신가요? 👀", "instagram": "https://www.instagram.com/reel/DgkVcmqSGqw/", "auto": true, "docurise": "https://docurise.io/sojinhage/d/self-growth-15", "views": 180614, "autoHidden": true},
@@ -61,7 +62,7 @@
     {"slug": "lazy-perfectionist-10", "type": "reel", "date": "2026-09-13", "tags": ["마인드셋"], "title": "게으른 완벽주의자 특징 10가지, 몇 개 해당되세요?", "summary": "하루 망하면 통째로 놓아 버리는 그 마음", "instagram": "https://www.instagram.com/reel/DdOkM6WyhdR/", "views": 8522},
     {"slug": "daiso-reading-1", "type": "reel", "date": "2026-09-09", "tags": ["독서"], "title": "다이소 독서템 6개, 품번까지 다 적어 놨어요", "summary": "북 스토퍼부터 미니 밴드까지, 책 읽는 손을 해방시키는 아이템", "instagram": "https://www.instagram.com/reel/DdERkgUytem/", "views": 350961},
     {"slug": "movies-tired", "type": "reel", "date": "2026-08-30", "tags": ["마인드셋"], "title": "마음이 지쳤을 때 보면 힘이 나는 영화 4편", "summary": "굿 윌 헌팅, 월터의 상상은 현실이 된다 외 2편", "instagram": "https://www.instagram.com/reel/DcqhEGbStFs/", "views": 30762},
-    {"slug": "self-growth-sites", "type": "reel", "date": "2026-08-26", "tags": ["무료정보"], "title": "강의 결제 전에 알았으면 좋았을 무료 사이트", "summary": "자기계발·성장 무료 사이트 20곳 모음", "instagram": "https://www.instagram.com/reel/DcgRLaix-BZ/", "docurise": "https://docurise.io/sojinhage/d/self-growth-15", "views": 329004, "relatedReel": "https://www.instagram.com/reel/DgkVcmqSGqw/"},
+    {"slug": "self-growth-sites", "type": "reel", "date": "2026-08-26", "tags": ["무료정보"], "title": "자기계발 무료 사이트 20곳", "summary": "자기계발·성장 무료 사이트 20곳 모음", "instagram": "https://www.instagram.com/reel/DcgRLaix-BZ/", "docurise": "https://docurise.io/sojinhage/d/self-growth-15", "pin": 2, "views": 329004, "relatedReel": "https://www.instagram.com/reel/DgkVcmqSGqw/"},
     {"slug": "wakeup-5am-day7", "type": "reel", "date": "2026-08-25", "tags": ["시간관리"], "title": "새벽 5시 기상 7일차, 의지보다 장치였어요", "summary": "아침잠 많은 워킹맘이 30일 도전하며 찾은 방법", "instagram": "https://www.instagram.com/reel/DcduMyvxzRn/", "views": 7842}
   ]
 }

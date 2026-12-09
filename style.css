@@ -41,6 +41,7 @@ a{color:inherit}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px;padding-bottom:40px}
 .card{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
 .card .th{position:relative;display:block;aspect-ratio:1/1;background:#ddd;overflow:hidden}
+.card .th.tile{display:flex;align-items:center;justify-content:center;text-align:center;padding:18px;background:#C8FF00;color:#111;font-weight:800;font-size:20px;line-height:1.35}
 .card .th img{width:100%;height:100%;object-fit:cover;display:block}
 .card .in{padding:14px;display:flex;flex-direction:column;gap:6px;flex:1}
 .meta{font-size:13px;color:var(--sub);margin:0;display:flex;gap:6px;align-items:center;flex-wrap:wrap}

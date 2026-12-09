@@ -126,7 +126,7 @@ function card(i) {
   const ext = i.docurise ? ' target="_blank" rel="noopener"' : "";
   // No.와 릴스/캐러셀은 썸네일 모서리로, 본문 메타는 태그 1개 · 날짜 한 줄로.
   return `<article class="card">
-    <a class="th" href="${esc(i.instagram)}" target="_blank" rel="noopener" aria-label="${ko} 인스타에서 보기"><img src="thumbs/${code(i.instagram)}.webp" alt="" loading="lazy"><span class="no">No.${String(i.no).padStart(2, "0")}</span><span class="badge ${i.type}">${ko}</span>${(i.pick || viewsBadge(i.views)) ? `<span class="pick">${esc(i.pick || viewsBadge(i.views))}</span>` : ""}</a>
+    ${i.instagram ? `<a class="th" href="${esc(i.instagram)}" target="_blank" rel="noopener" aria-label="${ko} 인스타에서 보기"><img src="thumbs/${code(i.instagram)}.webp" alt="" loading="lazy"><span class="no">No.${String(i.no).padStart(2, "0")}</span><span class="badge ${i.type}">${ko}</span>${(i.pick || viewsBadge(i.views)) ? `<span class="pick">${esc(i.pick || viewsBadge(i.views))}</span>` : ""}</a>` : `<div class="th tile"><span>${esc(i.tileText || i.title)}</span><span class="no">No.${String(i.no).padStart(2, "0")}</span></div>`}
     <div class="in">
       <p class="meta">${esc(i.tags[0] || "")} · ${i.date.slice(5).replace("-", ".")}</p>
       <h2>${esc(i.title)}</h2>
@@ -134,7 +134,7 @@ function card(i) {
       ${(i.readMin || i.steps) ? `<p class="meta">${[i.readMin && `읽는 데 약 ${+i.readMin}분`, i.steps && `${+i.steps}단계`].filter(Boolean).join(" · ")}</p>` : ""}
       <div class="btns">
         <a class="btn lime" href="${esc(docLink(i))}"${ext}>자료 보기 →</a>
-        <a class="btn" href="${esc(i.instagram)}" target="_blank" rel="noopener">${ko} 보기</a>
+        ${i.instagram ? `<a class="btn" href="${esc(i.instagram)}" target="_blank" rel="noopener">${ko} 보기</a>` : ""}
         ${i.relatedReel && /^https:\/\/www\.instagram\.com\/reel\/[\w-]+\/$/.test(i.relatedReel) ? `<a class="btn" href="${esc(i.relatedReel)}" target="_blank" rel="noopener">새 릴스 보기</a>` : ""}
       </div>
     </div></article>`;
@@ -146,7 +146,7 @@ function render() {
     (st.type === "all" || i.type === st.type) &&
     (!st.tag || i.tags.includes(st.tag)) &&
     (!q || (i.title + i.summary + i.tags.join(" ")).toLowerCase().includes(q)));
-  list.sort((a, b) => st.sort === "new" ? b.no - a.no : a.no - b.no);
+  list.sort((a, b) => (b.pin || 0) - (a.pin || 0) || (st.sort === "new" ? b.no - a.no : a.no - b.no));  // pin: 맨 위 고정(큰 수가 먼저)
   $("#grid").innerHTML = list.map(card).join("");
   $("#count").textContent = `자료 ${list.length}개`;
   $("#empty").hidden = list.length > 0;
